@@ -1,0 +1,32 @@
+services:
+
+  # Set Development environment and expose ports so VS can attach the debugger
+  # and individual services are reachable on localhost during development.
+  #
+  # SwaggerServices are overridden here because the gateway runs inside Docker
+  # even in Development, so it must use container hostnames, not localhost.
+
+  gateway:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - SwaggerServices__orders=http://order-service:5001
+      - SwaggerServices__products=http://product-service:5002
+      - SwaggerServices__users=http://user-service:5003
+
+  order-service:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5001:5001"
+
+  product-service:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5002:5002"
+
+  user-service:
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5003:5003"
